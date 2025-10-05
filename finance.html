@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScrapeFlow - Financial Dashboard</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#6366f1',
+              secondary: '#f43f5e'
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      .chart-container {
+        position: relative;
+        height: 300px;
+      }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans antialiased">
+  <!-- Navigation -->
+  <nav class="bg-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 flex items-center">
+            <i data-feather="globe" class="text-primary-500 h-8 w-8"></i>
+            <span class="ml-2 text-xl font-bold text-gray-900">ScrapeFlow</span>
+          </div>
+          <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+            <a href="index.html" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+              Dashboard
+            </a>
+            <a href="finance.html" class="border-primary-500 text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+              Finance
+            </a>
+            <a href="#" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+              Projects
+            </a>
+            <a href="#" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+              Scrapers
+            </a>
+            <a href="#" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+              Data
+            </a>
+            <a href="pricing.html" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+              Pricing
+            </a>
+            <a href="web3finance.html" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+              Web3 Finance
+            </a>
+</div>
+        </div>
+        <div class="hidden sm:ml-6 sm:flex sm:items-center">
+          <a href="signup.html" class="bg-primary-500 hover:bg-primary-600 text-white px-4 py-2 rounded-md text-sm font-medium flex items-center">
+            <i data-feather="user-plus" class="mr-2 h-4 w-4"></i> Sign Up
+          </a>
+          <a href="login.html" class="ml-3 text-gray-700 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">
+            Login
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-gray-900">Financial Overview</h1>
+      <p class="mt-2 text-gray-600">Track your spending and revenue from web scraping operations</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 mb-8">
+      <div class="bg-white overflow-hidden shadow rounded-lg">
+        <div class="px-4 py-5 sm:p-6">
+          <div class="flex items-center">
+            <div class="flex-shrink-0 bg-green-500 rounded-md p-3">
+              <i data-feather="dollar-sign" class="text-white h-6 w-6"></i>
+            </div>
+            <div class="ml-5 w-0 flex-1">
+              <dt class="text-sm font-medium text-gray-500 truncate">Total Revenue</dt>
+              <dd class="flex items-baseline">
+                <div class="text-2xl font-semibold text-gray-900">$4,256</div>
+                <div class="ml-2 flex items-baseline text-sm font-semibold text-green-600">
+                  <i data-feather="trending-up" class="h-4 w-4"></i>
+                  <span class="sr-only">Increased by</span>
+                  18%
+                </div>
+              </dd>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white overflow-hidden shadow rounded-lg">
+        <div class="px-4 py-5 sm:p-6">
+          <div class="flex items-center">
+            <div class="flex-shrink-0 bg-blue-500 rounded-md p-3">
+              <i data-feather="credit-card" class="text-white h-6 w-6"></i>
+            </div>
+            <div class="ml-5 w-0 flex-1">
+              <dt class="text-sm font-medium text-gray-500 truncate">Monthly Cost</dt>
+              <dd class="flex items-baseline">
+                <div class="text-2xl font-semibold text-gray-900">$1,245</div>
+                <div class="ml-2 flex items-baseline text-sm font-semibold text-red-600">
+                  <i data-feather="trending-down" class="h-4 w-4"></i>
+                  <span class="sr-only">Decreased by</span>
+                  5%
+                </div>
+              </dd>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white overflow-hidden shadow rounded-lg">
+        <div class="px-4 py-5 sm:p-6">
+          <div class="flex items-center">
+            <div class="flex-shrink-0 bg-purple-500 rounded-md p-3">
+              <i data-feather="bar-chart-2" class="text-white h-6 w-6"></i>
+            </div>
+            <div class="ml-5 w-0 flex-1">
+              <dt class="text-sm font-medium text-gray-500 truncate">Profit</dt>
+              <dd class="flex items-baseline">
+                <div class="text-2xl font-semibold text-gray-900">$3,011</div>
+                <div class="ml-2 flex items-baseline text-sm font-semibold text-green-600">
+                  <i data-feather="trending-up" class="h-4 w-4"></i>
+                  <span class="sr-only">Increased by</span>
+                  24%
+                </div>
+              </dd>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white overflow-hidden shadow rounded-lg">
+        <div class="px-4 py-5 sm:p-6">
+          <div class="flex items-center">
+            <div class="flex-shrink-0 bg-yellow-500 rounded-md p-3">
+              <i data-feather="cpu" class="text-white h-6 w-6"></i>
+            </div>
+            <div class="ml-5 w-0 flex-1">
+              <dt class="text-sm font-medium text-gray-500 truncate">Cost per 1k Reqs</dt>
+              <dd class="flex items-baseline">
+                <div class="text-2xl font-semibold text-gray-900">$0.82</div>
+                <div class="ml-2 flex items-baseline text-sm font-semibold text-red-600">
+                  <i data-feather="trending-down" class="h-4 w-4"></i>
+                  <span class="sr-only">Decreased by</span>
+                  12%
+                </div>
+              </dd>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+      <!-- Revenue Chart -->
+      <div class="bg-white p-6 rounded-lg shadow">
+        <h2 class="text-xl font-bold text-gray-900 mb-4">Monthly Revenue</h2>
+        <div class="chart-container">
+          <canvas id="revenueChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Costs Breakdown -->
+      <div class="bg-white p-6 rounded-lg shadow">
+        <h2 class="text-xl font-bold text-gray-900 mb-4">Cost Breakdown</h2>
+        <div class="chart-container">
+          <canvas id="costsChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+      <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+        <h3 class="text-lg leading-6 font-medium text-gray-900">Recent Transactions</h3>
+      </div>
+      <div class="divide-y divide-gray-200">
+        <div class="px-4 py-4 sm:px-6">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center">
+              <div class="flex-shrink-0 bg-green-100 p-2 rounded-md">
+                <i data-feather="dollar-sign" class="text-green-500 h-5 w-5"></i>
+              </div>
+              <div class="ml-4">
+                <div class="text-sm font-medium text-gray-900">Client Payment - Acme Inc</div>
+                <div class="text-sm text-gray-500">Completed - Monthly Subscription</div>
+              </div>
+            </div>
+            <div class="flex items-center space-x-4">
+              <span class="text-sm font-medium text-green-600">+$499.00</span>
+              <span class="text-sm text-gray-500">May 15, 2023</span>
+            </div>
+          </div>
+        </div>
+        <div class="px-4 py-4 sm:px-6">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center">
+              <div class="flex-shrink-0 bg-red-100 p-2 rounded-md">
+                <i data-feather="server" class="text-red-500 h-5 w-5"></i>
+              </div>
+              <div class="ml-4">
+                <div class="text-sm font-medium text-gray-900">Server Costs</div>
+                <div class="text-sm text-gray-500">AWS Monthly Bill</div>
+              </div>
+            </div>
+            <div class="flex items-center space-x-4">
+              <span class="text-sm font-medium text-red-600">-$247.35</span>
+              <span class="text-sm text-gray-500">May 10, 2023</span>
+            </div>
+          </div>
+        </div>
+        <div class="px-4 py-4 sm:px-6">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center">
+              <div class="flex-shrink-0 bg-blue-100 p-2 rounded-md">
+                <i data-feather="tool" class="text-blue-500 h-5 w-5"></i>
+              </div>
+              <div class="ml-4">
+                <div class="text-sm font-medium text-gray-900">Software Tools</div>
+                <div class="text-sm text-gray-500">Proxy Services</div>
+              </div>
+            </div>
+            <div class="flex items-center space-x-4">
+              <span class="text-sm font-medium text-red-600">-$89.99</span>
+              <span class="text-sm text-gray-500">May 5, 2023</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Initialize charts
+    document.addEventListener('DOMContentLoaded', function() {
+      // Revenue Chart
+      const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+      new Chart(revenueCtx, {
+        type: 'line',
+        data: {
+          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+          datasets: [{
+            label: 'Revenue ($)',
+            data: [3200, 3500, 4000, 3800, 4200, 4500, 4800],
+            borderColor: '#6366f1',
+            backgroundColor: 'rgba(99, 102, 241, 0.1)',
+            borderWidth: 2,
+            fill: true,
+            tension: 0.4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: false
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+
+      // Costs Chart
+      const costsCtx = document.getElementById('costsChart').getContext('2d');
+      new Chart(costsCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Server Costs', 'Proxy Services', 'Team', 'Software', 'Other'],
+          datasets: [{
+            data: [45, 25, 15, 10, 5],
+            backgroundColor: [
+              '#6366f1',
+              '#f43f5e',
+              '#10b981',
+              '#f59e0b',
+              '#8b5cf6'
+            ],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'right'
+            }
+          }
+        }
+      });
+
+      // Initialize feather icons
+      feather.replace();
+    });
+  </script>
+</body>
+</html>

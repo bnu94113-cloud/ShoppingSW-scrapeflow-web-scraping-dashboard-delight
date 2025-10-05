@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScrapeFlow - Sign Up</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#6366f1',
+              secondary: '#f43f5e'
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      .auth-bg {
+        background-image: url('http://static.photos/technology/1200x630/42');
+        background-size: cover;
+        background-position: center;
+      }
+    </style>
+</head>
+<body class="font-sans antialiased">
+  <div class="min-h-screen flex">
+    <!-- Left Column (Form) -->
+    <div class="flex-1 flex flex-col justify-center py-12 px-4 sm:px-6 lg:flex-none lg:px-20 xl:px-24">
+      <div class="mx-auto w-full max-w-md">
+        <div class="text-center">
+          <i data-feather="globe" class="text-primary-500 h-10 w-10 mx-auto"></i>
+          <h2 class="mt-6 text-3xl font-extrabold text-gray-900">
+            Create your account
+          </h2>
+          <p class="mt-2 text-sm text-gray-600">
+            Or <a href="login.html" class="font-medium text-primary-500 hover:text-primary-600">sign in to your existing account</a>
+          </p>
+        </div>
+
+        <div class="mt-8">
+          <div class="mt-6">
+            <form action="#" method="POST" class="space-y-6">
+              <div>
+                <label for="name" class="block text-sm font-medium text-gray-700">Full name</label>
+                <div class="mt-1">
+                  <input id="name" name="name" type="text" required class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm">
+                </div>
+              </div>
+
+              <div>
+                <label for="email" class="block text-sm font-medium text-gray-700">Email address</label>
+                <div class="mt-1">
+                  <input id="email" name="email" type="email" autocomplete="email" required class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm">
+                </div>
+              </div>
+
+              <div>
+                <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                <div class="mt-1">
+                  <input id="password" name="password" type="password" autocomplete="current-password" required class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm">
+                </div>
+              </div>
+
+              <div>
+                <label for="plan" class="block text-sm font-medium text-gray-700">Select Plan</label>
+                <select id="plan" name="plan" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border border-gray-300 focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm rounded-md">
+                  <option>Starter - $29/month</option>
+                  <option>Professional - $99/month</option>
+                  <option>Enterprise - $299/month</option>
+                </select>
+              </div>
+
+              <div class="flex items-center">
+                <input id="terms" name="terms" type="checkbox" class="h-4 w-4 text-primary-500 focus:ring-primary-400 border-gray-300 rounded">
+                <label for="terms" class="ml-2 block text-sm text-gray-700">
+                  I agree to the <a href="#" class="text-primary-500 hover:text-primary-600">Terms of Service</a> and <a href="#" class="text-primary-500 hover:text-primary-600">Privacy Policy</a>
+                </label>
+              </div>
+
+              <div>
+                <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-primary-500 hover:bg-primary-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500">
+                  Create Account
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column (Image) -->
+    <div class="hidden lg:block relative w-0 flex-1 auth-bg">
+      <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+        <div class="max-w-md px-10 text-center">
+          <h3 class="text-3xl font-bold text-white mb-4">Powerful Web Scraping Made Simple</h3>
+          <p class="text-gray-200">Join thousands of businesses extracting valuable data with our easy-to-use platform.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    feather.replace();
+  </script>
+</body>
+</html>

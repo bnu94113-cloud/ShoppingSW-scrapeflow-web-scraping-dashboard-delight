@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScrapeFlow - Web Scraping Dashboard</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#8b5cf6', // violet-500
+secondary: '#f43f5e' // rose
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      .flow-node {
+        transition: all 0.3s ease;
+      }
+      .flow-node:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      }
+      #vanta-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        opacity: 0.15;
+      }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans antialiased">
+  <div id="vanta-bg"></div>
+  
+  <!-- Navigation -->
+  <nav class="bg-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 flex items-center">
+            <i data-feather="globe" class="text-primary-500 h-8 w-8"></i>
+            <span class="ml-2 text-xl font-bold text-gray-900">ScrapeFlow</span>
+          </div>
+          <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+            <a href="#" class="border-primary-500 text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+              Dashboard
+            </a>
+            <a href="finance.html" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+              Finance
+            </a>
+            <a href="#" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+              Projects
+            </a>
+<a href="#" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+              Scrapers
+            </a>
+            <a href="#" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+              Data
+            </a>
+            <a href="pricing.html" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+              Pricing
+            </a>
+            <a href="web3finance.html" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+              Web3 Finance
+            </a>
+</div>
+        </div>
+        <div class="hidden sm:ml-6 sm:flex sm:items-center">
+          <a href="signup.html" class="bg-primary-500 hover:bg-primary-700 text-white px-4 py-2 rounded-md text-sm font-medium flex items-center transition-colors">
+<i data-feather="user-plus" class="mr-2 h-4 w-4"></i> Sign Up
+          </a>
+<div class="ml-3 relative">
+            <button class="bg-white rounded-full flex text-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500">
+              <span class="sr-only">Open user menu</span>
+              <img class="h-8 w-8 rounded-full" src="http://static.photos/people/200x200/42" alt="">
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-gray-900">Dashboard</h1>
+      <p class="mt-2 text-gray-600">Monitor your web scraping projects and data flows</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 mb-8">
+      <div class="bg-white overflow-hidden shadow rounded-lg">
+        <div class="px-4 py-5 sm:p-6">
+          <div class="flex items-center">
+                <div class="flex-shrink-0 bg-primary-500 rounded-md p-3 shadow-md">
+<i data-feather="database" class="text-white h-6 w-6"></i>
+            </div>
+            <div class="ml-5 w-0 flex-1">
+              <dt class="text-sm font-medium text-gray-500 truncate">Total Data Points</dt>
+              <dd class="flex items-baseline">
+                <div class="text-2xl font-semibold text-gray-900">24,573</div>
+                <div class="ml-2 flex items-baseline text-sm font-semibold text-green-600">
+                  <i data-feather="trending-up" class="h-4 w-4"></i>
+                  <span class="sr-only">Increased by</span>
+                  12%
+                </div>
+              </dd>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white overflow-hidden shadow rounded-lg">
+        <div class="px-4 py-5 sm:p-6">
+          <div class="flex items-center">
+            <div class="flex-shrink-0 bg-secondary-500 rounded-md p-3">
+              <i data-feather="activity" class="text-white h-6 w-6"></i>
+            </div>
+            <div class="ml-5 w-0 flex-1">
+              <dt class="text-sm font-medium text-gray-500 truncate">Active Scrapers</dt>
+              <dd class="flex items-baseline">
+                <div class="text-2xl font-semibold text-gray-900">8</div>
+                <div class="ml-2 flex items-baseline text-sm font-semibold text-green-600">
+                  <i data-feather="trending-up" class="h-4 w-4"></i>
+                  <span class="sr-only">Increased by</span>
+                  2
+                </div>
+              </dd>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white overflow-hidden shadow rounded-lg">
+        <div class="px-4 py-5 sm:p-6">
+          <div class="flex items-center">
+            <div class="flex-shrink-0 bg-yellow-500 rounded-md p-3">
+              <i data-feather="alert-triangle" class="text-white h-6 w-6"></i>
+            </div>
+            <div class="ml-5 w-0 flex-1">
+              <dt class="text-sm font-medium text-gray-500 truncate">Errors Today</dt>
+              <dd class="flex items-baseline">
+                <div class="text-2xl font-semibold text-gray-900">4</div>
+                <div class="ml-2 flex items-baseline text-sm font-semibold text-red-600">
+                  <i data-feather="trending-down" class="h-4 w-4"></i>
+                  <span class="sr-only">Decreased by</span>
+                  1
+                </div>
+              </dd>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white overflow-hidden shadow rounded-lg">
+        <div class="px-4 py-5 sm:p-6">
+          <div class="flex items-center">
+            <div class="flex-shrink-0 bg-green-500 rounded-md p-3">
+              <i data-feather="clock" class="text-white h-6 w-6"></i>
+            </div>
+            <div class="ml-5 w-0 flex-1">
+              <dt class="text-sm font-medium text-gray-500 truncate">Avg. Runtime</dt>
+              <dd class="flex items-baseline">
+                <div class="text-2xl font-semibold text-gray-900">2.4s</div>
+                <div class="ml-2 flex items-baseline text-sm font-semibold text-green-600">
+                  <i data-feather="trending-down" class="h-4 w-4"></i>
+                  <span class="sr-only">Decreased by</span>
+                  0.3s
+                </div>
+              </dd>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projects Section -->
+    <div class="mb-8">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-bold text-gray-900">Recent Projects</h2>
+        <a href="#" class="text-primary-500 hover:text-primary-600 text-sm font-medium">View all</a>
+      </div>
+      <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+        <ul class="divide-y divide-gray-200">
+          <li class="px-4 py-4 sm:px-6">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center">
+                <div class="flex-shrink-0 bg-primary-100/50 p-2 rounded-md shadow-sm">
+<i data-feather="package" class="text-primary-500 h-5 w-5"></i>
+                </div>
+                <div class="ml-4">
+                  <div class="text-sm font-medium text-gray-900">E-commerce Product Scraper</div>
+                  <div class="text-sm text-gray-500">Amazon, eBay, Walmart</div>
+                </div>
+              </div>
+              <div class="flex items-center space-x-4">
+                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                  Active
+                </span>
+                <button class="text-gray-400 hover:text-gray-500">
+                  <i data-feather="more-vertical" class="h-5 w-5"></i>
+                </button>
+              </div>
+            </div>
+          </li>
+          <li class="px-4 py-4 sm:px-6">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center">
+                <div class="flex-shrink-0 bg-secondary-100 p-2 rounded-md">
+                  <i data-feather="users" class="text-secondary-500 h-5 w-5"></i>
+                </div>
+                <div class="ml-4">
+                  <div class="text-sm font-medium text-gray-900">Social Media Profiles</div>
+                  <div class="text-sm text-gray-500">Twitter, LinkedIn, Instagram</div>
+                </div>
+              </div>
+              <div class="flex items-center space-x-4">
+                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                  Paused
+                </span>
+                <button class="text-gray-400 hover:text-gray-500">
+                  <i data-feather="more-vertical" class="h-5 w-5"></i>
+                </button>
+              </div>
+            </div>
+          </li>
+          <li class="px-4 py-4 sm:px-6">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center">
+                <div class="flex-shrink-0 bg-blue-100 p-2 rounded-md">
+                  <i data-feather="home" class="text-blue-500 h-5 w-5"></i>
+                </div>
+                <div class="ml-4">
+                  <div class="text-sm font-medium text-gray-900">Real Estate Listings</div>
+                  <div class="text-sm text-gray-500">Zillow, Redfin, Realtor.com</div>
+                </div>
+              </div>
+              <div class="flex items-center space-x-4">
+                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                  Active
+                </span>
+                <button class="text-gray-400 hover:text-gray-500">
+                  <i data-feather="more-vertical" class="h-5 w-5"></i>
+                </button>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Flow Visualization -->
+    <div class="mb-8">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-bold text-gray-900">Data Flow</h2>
+        <div class="flex space-x-2">
+          <button class="bg-white border border-gray-300 rounded-md px-3 py-1 text-sm font-medium text-gray-700 hover:bg-gray-50">
+            <i data-feather="refresh-cw" class="h-4 w-4 inline mr-1"></i> Refresh
+          </button>
+              <button class="bg-primary-500 hover:bg-primary-700 text-white px-3 py-1 rounded-md text-sm font-medium transition-colors">
+<i data-feather="plus" class="h-4 w-4 inline mr-1"></i> Add Node
+          </button>
+        </div>
+      </div>
+      <div class="bg-white shadow rounded-lg p-4 h-96">
+        <div class="grid grid-cols-3 gap-4 h-full">
+          <!-- Simplified Flow Nodes -->
+          <div class="flow-node bg-primary-50 border border-primary-100 rounded-lg p-4 flex flex-col items-center justify-center">
+            <div class="bg-primary-100 p-3 rounded-full mb-3">
+              <i data-feather="download" class="text-primary-500 h-6 w-6"></i>
+            </div>
+            <h3 class="text-sm font-medium text-gray-900">Data Source</h3>
+            <p class="text-xs text-gray-500 mt-1 text-center">Amazon Product Pages</p>
+          </div>
+          <div class="flow-node bg-yellow-50 border border-yellow-100 rounded-lg p-4 flex flex-col items-center justify-center">
+            <div class="bg-yellow-100 p-3 rounded-full mb-3">
+              <i data-feather="filter" class="text-yellow-500 h-6 w-6"></i>
+            </div>
+            <h3 class="text-sm font-medium text-gray-900">Data Cleaner</h3>
+            <p class="text-xs text-gray-500 mt-1 text-center">Remove duplicates</p>
+          </div>
+          <div class="flow-node bg-green-50 border border-green-100 rounded-lg p-4 flex flex-col items-center justify-center">
+            <div class="bg-green-100 p-3 rounded-full mb-3">
+              <i data-feather="database" class="text-green-500 h-6 w-6"></i>
+            </div>
+            <h3 class="text-sm font-medium text-gray-900">Data Storage</h3>
+            <p class="text-xs text-gray-500 mt-1 text-center">PostgreSQL</p>
+          </div>
+          <!-- Connecting lines would be added with JS in a real implementation -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div>
+      <h2 class="text-xl font-bold text-gray-900 mb-4">Recent Activity</h2>
+      <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+        <div class="divide-y divide-gray-200">
+          <div class="px-4 py-4 sm:px-6">
+            <div class="flex items-center">
+              <div class="flex-shrink-0">
+                <div class="h-10 w-10 rounded-full bg-green-100 flex items-center justify-center">
+                  <i data-feather="check" class="text-green-500 h-5 w-5"></i>
+                </div>
+              </div>
+              <div class="ml-4">
+                <div class="text-sm font-medium text-gray-900">Scraper completed successfully</div>
+                <div class="text-sm text-gray-500">
+                  <span>E-commerce scraper collected 342 new products</span>
+                  <span class="mx-1">·</span>
+                  <span>2m ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="px-4 py-4 sm:px-6">
+            <div class="flex items-center">
+              <div class="flex-shrink-0">
+                <div class="h-10 w-10 rounded-full bg-red-100 flex items-center justify-center">
+                  <i data-feather="alert-circle" class="text-red-500 h-5 w-5"></i>
+                </div>
+              </div>
+              <div class="ml-4">
+                <div class="text-sm font-medium text-gray-900">Scraper error detected</div>
+                <div class="text-sm text-gray-500">
+                  <span>Social media scraper failed to authenticate</span>
+                  <span class="mx-1">·</span>
+                  <span>15m ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="px-4 py-4 sm:px-6">
+            <div class="flex items-center">
+              <div class="flex-shrink-0">
+                <div class="h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center">
+                  <i data-feather="settings" class="text-blue-500 h-5 w-5"></i>
+                </div>
+              </div>
+              <div class="ml-4">
+                <div class="text-sm font-medium text-gray-900">New scraper configured</div>
+                <div class="text-sm text-gray-500">
+                  <span>Real estate scraper added for Zillow</span>
+                  <span class="mx-1">·</span>
+                  <span>1h ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-gray-50 px-4 py-4 sm:px-6 text-center">
+      <button class="text-primary-600 hover:text-primary-800 text-sm font-medium transition-colors">
+View all activity
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Initialize Vanta.js background
+    VANTA.NET({
+      el: "#vanta-bg",
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 200.00,
+      minWidth: 200.00,
+      scale: 1.00,
+      scaleMobile: 1.00,
+      color: 0x8b5cf6,
+backgroundColor: 0xf8fafc,
+      points: 10.00,
+      maxDistance: 20.00,
+      spacing: 15.00
+    });
+
+    // Initialize feather icons
+    feather.replace();
+  </script>
+</body>
+</html>
